@@ -304,7 +304,10 @@ export function IconCloud({ icons, images }: IconCloudProps) {
         const targetFPS = isMobileRef.current ? 30 : 60
         const frameInterval = 1000 / targetFPS
 
+        let visible = false
+        let running = false
         const animate = (currentTime: number) => {
+            if (!running) return
             // Frame rate limiting
             const elapsed = currentTime - lastFrameTimeRef.current
             if (elapsed >= frameInterval) {
@@ -345,11 +348,11 @@ export function IconCloud({ icons, images }: IconCloudProps) {
                     }
                 }
 
+                const cosX = Math.cos(rotationRef.current.x)
+                const sinX = Math.sin(rotationRef.current.x)
+                const cosY = Math.cos(rotationRef.current.y)
+                const sinY = Math.sin(rotationRef.current.y)
                 iconPositions.forEach((icon, index) => {
-                    const cosX = Math.cos(rotationRef.current.x)
-                    const sinX = Math.sin(rotationRef.current.x)
-                    const cosY = Math.cos(rotationRef.current.y)
-                    const sinY = Math.sin(rotationRef.current.y)
 
                     const rotatedX = icon.x * cosY - icon.z * sinY
                     const rotatedZ = icon.x * sinY + icon.z * cosY
@@ -392,13 +395,28 @@ export function IconCloud({ icons, images }: IconCloudProps) {
             animationFrameRef.current = requestAnimationFrame(animate)
         }
 
-        // Start animation immediately
-        animationFrameRef.current = requestAnimationFrame(animate)
-
-        return () => {
-            if (animationFrameRef.current) {
+        const sync = () => {
+            const shouldRun = visible && !document.hidden
+            if (shouldRun === running) return
+            running = shouldRun
+            if (running) {
+                lastFrameTimeRef.current = 0
+                animationFrameRef.current = requestAnimationFrame(animate)
+            } else {
                 cancelAnimationFrame(animationFrameRef.current)
             }
+        }
+        const observer = new IntersectionObserver(([entry]) => {
+            visible = entry.isIntersecting
+            sync()
+        })
+        observer.observe(canvas)
+        document.addEventListener("visibilitychange", sync)
+        return () => {
+            running = false
+            observer.disconnect()
+            document.removeEventListener("visibilitychange", sync)
+            cancelAnimationFrame(animationFrameRef.current)
         }
     }, [icons, images, iconPositions, isDragging, mousePos, targetRotation])
 

@@ -46,7 +46,7 @@ export default function AboutSection() {
                                 <div className="relative shrink-0">
                                     {/* Image Container - Larger on desktop */}
                                     <div className="w-32 h-[220px] lg:w-44 lg:h-[300px] rounded-xl overflow-hidden border-2 border-[var(--accent)]/30 shadow-xl shadow-[var(--accent)]/10">
-                                        <Image src="/assets/My-pics/1.png" alt="Mohamed Alromaihi" fill className="object-cover" />
+                                        <Image src="/assets/My-pics/1.png" alt="Mohamed Alromaihi" fill sizes="(max-width: 1023px) 128px, 176px" loading="lazy" className="object-cover" />
                                     </div>
                                     <div className="absolute -bottom-3 -right-3 w-10 h-10 rounded-full bg-gradient-to-br from-[var(--primary-start)] to-[var(--primary-end)] flex items-center justify-center border-4 border-[var(--background)] shadow-lg">
                                         <Award className="w-5 h-5 text-white" />

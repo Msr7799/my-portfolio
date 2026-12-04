@@ -6,7 +6,8 @@ import Link from "next/link";
 import { useApp } from "@/context/AppContext";
 import { FileText } from "lucide-react";
 import Image from "next/image";
-import WeatherWidget from "./WeatherWidget";
+import dynamic from "next/dynamic";
+const WeatherWidget = dynamic(() => import("./WeatherWidget"), { ssr: false });
 import ThemeSwitch from "./ThemeSwitch";
 import { DesktopSiteLinksMenu, MobileSiteLinksMenu } from "./SiteLinksMenu";
 
@@ -15,6 +16,12 @@ export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
+  const [weatherReady, setWeatherReady] = useState(false);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setWeatherReady(true), 1000);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   const navItems = [
     { name: t("home"), href: "#home" },
@@ -25,7 +32,9 @@ export default function Header() {
   ];
 
   useEffect(() => {
-    const handleScroll = () => {
+    let frame = 0;
+    const updateScroll = () => {
+      frame = 0;
       setIsScrolled(window.scrollY > 50);
       const sections = ["home", "about", "skills", "projects", "contact"];
       for (const section of sections.reverse()) {
@@ -36,8 +45,15 @@ export default function Header() {
         }
       }
     };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const handleScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(updateScroll);
+    };
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.cancelAnimationFrame(frame);
+    };
   }, []);
 
   return (
@@ -53,7 +69,7 @@ export default function Header() {
         <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
           <Link href="#home" className={`flex items-center gap-3 ${isRTL ? "flex-row-reverse" : ""}`}>
             <div className="relative w-10 h-10 sm:w-12 sm:h-12 overflow-hidden rounded-xl">
-              <Image src="/portfolio-logo.svg" alt="Mohamed Alromaihi Logo" fill className="object-contain" priority />
+              <Image src="/portfolio-logo.svg" alt="Mohamed Alromaihi Logo" fill sizes="(max-width: 639px) 40px, 48px" className="object-contain" priority />
             </div>
             <span className="header-brand-name hidden sm:block text-base sm:text-lg font-bold">
               {isRTL ? "محمد الرميحي" : "Mohamed Alromaihi"}
@@ -91,7 +107,7 @@ export default function Header() {
 
         {/* Actions */}
         <div className={`flex items-center gap-2 ${isRTL ? "flex-row-reverse" : ""}`}>
-          <WeatherWidget />
+          {weatherReady && <WeatherWidget />}
           {/* Language Toggle */}
           <motion.button
             onClick={toggleLanguage}

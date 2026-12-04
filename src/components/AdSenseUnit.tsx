@@ -9,20 +9,28 @@ type AdSenseWindow = Window & {
 
 export default function AdSenseUnit() {
   const initialized = useRef(false);
+  const adRef = useRef<HTMLElement>(null);
   const { isRTL } = useApp();
 
   useEffect(() => {
-    if (initialized.current) return;
-    initialized.current = true;
-
-    const adsWindow = window as AdSenseWindow;
-    const adsQueue = adsWindow.adsbygoogle ?? ([] as object[]);
-    adsWindow.adsbygoogle = adsQueue;
-    adsQueue.push({});
+    const element = adRef.current;
+    if (!element) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting || initialized.current) return;
+      initialized.current = true;
+      const adsWindow = window as AdSenseWindow;
+      const adsQueue = adsWindow.adsbygoogle ?? ([] as object[]);
+      adsWindow.adsbygoogle = adsQueue;
+      adsQueue.push({});
+      observer.disconnect();
+    }, { rootMargin: "300px" });
+    observer.observe(element);
+    return () => observer.disconnect();
   }, []);
 
   return (
     <aside
+      ref={adRef}
       aria-label={isRTL ? "إعلان" : "Advertisement"}
       className="relative mx-auto w-full max-w-5xl px-6 py-8 sm:px-8"
     >
