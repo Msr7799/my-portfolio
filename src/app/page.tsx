@@ -29,7 +29,7 @@ export default function Home() {
   return (
     <>
       {loading && <Preloader onComplete={() => setLoading(false)} />}
-      <div className={`transition-opacity duration-700 ${loading ? "opacity-50 pointer-events-none blur-sm" : "opacity-100 blur-0"}`}>
+      <div className={`transition-opacity duration-700 ${loading ? "opacity-50 pointer-events-none blur-sm" : "opacity-100"}`}>
         <Header />
         <main className="relative">
           <HeroSection />

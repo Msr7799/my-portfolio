@@ -118,7 +118,7 @@ export function ProgressTrack({
             className={`relative h-2 w-full overflow-hidden rounded-full bg-[var(--background-card)] backdrop-blur-sm ${className}`}
         >
             <motion.div
-                className={`h-full rounded-full bg-gradient-to-r from-[#B32626] via-[#771111] to-[#F8FAFC] ${indicatorClassName}`}
+                className={`h-full rounded-full bg-gradient-to-r from-[var(--primary-start)] via-[var(--primary-end)] to-[#F8FAFC] ${indicatorClassName}`}
                 initial={{ width: 0 }}
                 animate={{ width: `${percentage}%` }}
                 transition={{

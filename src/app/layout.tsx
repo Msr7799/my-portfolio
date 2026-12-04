@@ -77,11 +77,24 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <head>
+        <Script id="theme-settings" strategy="beforeInteractive">{`(() => {
+          let theme = "dark", language = "en";
+          try {
+            const savedTheme = localStorage.getItem("theme");
+            const savedLanguage = localStorage.getItem("language");
+            if (savedTheme === "light" || savedTheme === "dark") theme = savedTheme;
+            if (savedLanguage === "ar" || savedLanguage === "en") language = savedLanguage;
+          } catch { /* Use defaults when storage is unavailable. */ }
+          const root = document.documentElement;
+          root.dataset.theme = theme;
+          root.lang = language;
+          root.dir = language === "ar" ? "rtl" : "ltr";
+        })();`}</Script>
         <Script
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2259594031936212"
           crossOrigin="anonymous"
-          strategy="beforeInteractive"
+          strategy="afterInteractive"
         />
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>

@@ -115,11 +115,11 @@ export default function Preloader({ onComplete }: PreloaderProps) {
                         <ProgressLabel className="text-[var(--foreground-muted)] text-xs uppercase tracking-wider">
                             Loading Experience
                         </ProgressLabel>
-                        <ProgressValue className="text-[#F8FAFC] font-mono text-sm" />
+                        <ProgressValue className="text-[var(--foreground)] font-mono text-sm" />
                     </div>
                     <ProgressTrack
                         className="h-1.5 bg-[var(--background-card)] border border-[var(--border-color)]"
-                        indicatorClassName="bg-gradient-to-r from-[#B32626] via-[#771111] to-[#F8FAFC]"
+                        indicatorClassName="bg-gradient-to-r from-[var(--primary-start)] via-[var(--primary-end)] to-[var(--accent)]"
                     />
                 </Progress>
             </div>

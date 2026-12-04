@@ -13,6 +13,10 @@
 # testing
 /coverage
 
+# Local browser diagnostics and visual checks
+/.playwright-cli/
+/output/playwright/
+
 # next.js
 /.next/
 /out/

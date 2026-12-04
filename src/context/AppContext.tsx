@@ -214,31 +214,36 @@ const AppContext = createContext<AppContextType | undefined>(undefined);
 export function AppProvider({ children }: { children: ReactNode }) {
     const [theme, setTheme] = useState<Theme>("dark");
     const [language, setLanguage] = useState<Language>("en");
+    const [settingsLoaded, setSettingsLoaded] = useState(false);
 
     useEffect(() => {
         const savedSettingsTimer = window.setTimeout(() => {
-            const savedTheme = localStorage.getItem("theme") as Theme;
-            const savedLanguage = localStorage.getItem("language") as Language;
-            if (savedTheme) setTheme(savedTheme);
-            if (savedLanguage) setLanguage(savedLanguage);
+            // The pre-paint script restores validated settings, even if storage is unavailable.
+            const savedTheme = document.documentElement.dataset.theme;
+            const savedLanguage = document.documentElement.lang;
+            if (savedTheme === "light" || savedTheme === "dark") setTheme(savedTheme);
+            if (savedLanguage === "ar" || savedLanguage === "en") setLanguage(savedLanguage);
+            setSettingsLoaded(true);
         }, 0);
 
         return () => window.clearTimeout(savedSettingsTimer);
     }, []);
 
     useEffect(() => {
+        if (!settingsLoaded) return;
         document.documentElement.setAttribute("data-theme", theme);
-        localStorage.setItem("theme", theme);
-    }, [theme]);
+        try { localStorage.setItem("theme", theme); } catch { /* Storage can be disabled in private browsing. */ }
+    }, [theme, settingsLoaded]);
 
     useEffect(() => {
+        if (!settingsLoaded) return;
         document.documentElement.setAttribute("dir", language === "ar" ? "rtl" : "ltr");
         document.documentElement.setAttribute("lang", language);
-        localStorage.setItem("language", language);
-    }, [language]);
+        try { localStorage.setItem("language", language); } catch { /* Keep the language usable without storage. */ }
+    }, [language, settingsLoaded]);
 
-    const toggleTheme = () => setTheme(theme === "dark" ? "light" : "dark");
-    const toggleLanguage = () => setLanguage(language === "en" ? "ar" : "en");
+    const toggleTheme = () => setTheme(previous => previous === "dark" ? "light" : "dark");
+    const toggleLanguage = () => setLanguage(previous => previous === "en" ? "ar" : "en");
 
     const t = (key: string): string => {
         return translations[language][key as keyof typeof translations.en] || key;

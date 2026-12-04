@@ -69,7 +69,7 @@ export function DesktopSiteLinksMenu({ isRTL }: { isRTL: boolean }) {
     <NavigationMenu.Root className="relative" delayDuration={150}>
       <NavigationMenu.List className="flex items-center">
         <NavigationMenu.Item>
-          <NavigationMenu.Trigger className="group flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium text-[var(--foreground-muted)] transition-colors hover:bg-[var(--background-glass)] hover:text-[var(--foreground)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B93232] data-[state=open]:bg-[var(--background-glass)] data-[state=open]:text-[var(--foreground)]">
+          <NavigationMenu.Trigger className="group flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium text-[var(--foreground-muted)] transition-colors hover:bg-[var(--background-glass)] hover:text-[var(--foreground)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] data-[state=open]:bg-[var(--background-glass)] data-[state=open]:text-[var(--foreground)]">
             {isRTL ? "مواقعي" : "My sites"}
             <ChevronDown className="size-4 transition-transform duration-200 group-data-[state=open]:rotate-180" aria-hidden="true" />
           </NavigationMenu.Trigger>
@@ -77,7 +77,7 @@ export function DesktopSiteLinksMenu({ isRTL }: { isRTL: boolean }) {
             <div className="grid grid-cols-3 gap-5">
               {siteGroups.map((group) => (
                 <div key={group.title} className="min-w-0">
-                  <h2 className="mb-3 px-2 text-xs font-bold uppercase tracking-wide text-[#d65a5a]">
+                  <h2 className="mb-3 px-2 text-xs font-bold uppercase tracking-wide text-[var(--accent)]">
                     {isRTL ? group.titleAr : group.title}
                   </h2>
                   <ul className="space-y-1">
@@ -87,7 +87,7 @@ export function DesktopSiteLinksMenu({ isRTL }: { isRTL: boolean }) {
                           href={site.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex min-h-10 items-center justify-between gap-2 rounded-lg px-2 py-2 text-sm font-medium leading-snug text-[var(--foreground)] transition-colors hover:bg-[var(--background-glass)] focus-visible:bg-[var(--background-glass)] focus-visible:outline-2 focus-visible:outline-[#B93232]"
+                          className="flex min-h-10 items-center justify-between gap-2 rounded-lg px-2 py-2 text-sm font-medium leading-snug text-[var(--foreground)] transition-colors hover:bg-[var(--background-glass)] focus-visible:bg-[var(--background-glass)] focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
                         >
                           <SiteLabel site={site} isRTL={isRTL} />
                         </NavigationMenu.Link>
@@ -108,14 +108,14 @@ export function DesktopSiteLinksMenu({ isRTL }: { isRTL: boolean }) {
 export function MobileSiteLinksMenu({ isRTL, onNavigate }: { isRTL: boolean; onNavigate: () => void }) {
   return (
     <details className="group rounded-lg border border-[var(--border-color)] bg-[var(--background-glass)]">
-      <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-lg px-4 py-3 font-medium text-[var(--foreground)] marker:hidden focus-visible:outline-2 focus-visible:outline-[#B93232] [&::-webkit-details-marker]:hidden">
+      <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-lg px-4 py-3 font-medium text-[var(--foreground)] marker:hidden focus-visible:outline-2 focus-visible:outline-[var(--accent)] [&::-webkit-details-marker]:hidden">
         {isRTL ? "مواقعي" : "My sites"}
         <ChevronDown className="size-4 transition-transform group-open:rotate-180" aria-hidden="true" />
       </summary>
       <div className="max-h-[50dvh] space-y-5 overflow-y-auto border-t border-[var(--border-color)] px-3 py-4">
         {siteGroups.map((group) => (
           <div key={group.title}>
-            <h2 className="mb-2 px-2 text-xs font-bold uppercase tracking-wide text-[#d65a5a]">
+            <h2 className="mb-2 px-2 text-xs font-bold uppercase tracking-wide text-[var(--accent)]">
               {isRTL ? group.titleAr : group.title}
             </h2>
             <ul className="grid gap-1 sm:grid-cols-2">
@@ -126,7 +126,7 @@ export function MobileSiteLinksMenu({ isRTL, onNavigate }: { isRTL: boolean; onN
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={onNavigate}
-                    className="flex min-h-11 items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm text-[var(--foreground)] hover:bg-[var(--background-secondary)] focus-visible:outline-2 focus-visible:outline-[#B93232]"
+                    className="flex min-h-11 items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm text-[var(--foreground)] hover:bg-[var(--background-secondary)] focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
                   >
                     <SiteLabel site={site} isRTL={isRTL} />
                   </a>

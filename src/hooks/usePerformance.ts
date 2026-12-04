@@ -1,6 +1,20 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useSyncExternalStore } from "react";
+
+const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
+const getReducedMotion = () => window.matchMedia(reducedMotionQuery).matches;
+const getServerReducedMotion = () => false;
+const subscribeReducedMotion = (onChange: () => void) => {
+    const query = window.matchMedia(reducedMotionQuery);
+    query.addEventListener("change", onChange);
+    return () => query.removeEventListener("change", onChange);
+};
+
+/** React to accessibility preference changes as well as the initial setting. */
+export function useReducedMotionPreference() {
+    return useSyncExternalStore(subscribeReducedMotion, getReducedMotion, getServerReducedMotion);
+}
 
 /**
  * Hook to detect if device is mobile or has reduced motion preference

@@ -411,10 +411,10 @@ export default function ProjectsSection() {
 
     // Project Card Component
     const ProjectCard = ({ project, isMobile = false }: { project: Project; isMobile?: boolean }) => (
-        <div className={`relative rounded-2xl overflow-hidden bg-[var(--background-glass)] border border-[var(--border-color)] backdrop-blur-xl transition-all duration-300 hover:border-[#B32626]/50 h-full flex flex-col ${isMobile ? 'min-w-[85%] snap-center' : ''}`}>
+        <div className={`relative rounded-2xl overflow-hidden bg-[var(--background-glass)] border border-[var(--border-color)] backdrop-blur-xl transition-all duration-300 hover:border-[var(--accent)]/50 h-full flex flex-col ${isMobile ? 'min-w-[85%] snap-center' : ''}`}>
             {/* Featured Badge */}
             {project.featured && (
-                <div className={`absolute top-3 ${isRTL ? "left-3" : "right-3"} z-10 px-2.5 py-1 rounded-full bg-gradient-to-r from-[#B32626] to-[#771111] text-white text-[10px] font-medium shadow-lg`}>
+                <div className={`absolute top-3 ${isRTL ? "left-3" : "right-3"} z-10 px-2.5 py-1 rounded-full bg-gradient-to-r from-[var(--primary-start)] to-[var(--primary-end)] text-white text-[10px] font-medium shadow-lg`}>
                     ⭐ {t("featured")}
                 </div>
             )}
@@ -423,7 +423,7 @@ export default function ProjectsSection() {
             <button
                 type="button"
                 onClick={() => openProjectPreview(project)}
-                className="group/image relative block h-44 sm:h-52 w-full overflow-hidden p-0 cursor-pointer focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#B93232]"
+                className="group/image relative block h-44 sm:h-52 w-full overflow-hidden p-0 cursor-pointer focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent)]"
                 aria-label={`${isRTL ? "تكبير صورة" : "Enlarge image for"} ${isRTL ? project.titleAr : project.title}`}
             >
                 <Image src={project.image} alt={project.title} fill className="object-cover transition-transform duration-500 group-hover/image:scale-105" unoptimized={project.image.endsWith('.gif')} />
@@ -441,7 +441,7 @@ export default function ProjectsSection() {
                     {isRTL ? project.titleAr : project.title}
                 </h3>
                 {project.playStoreUrl && (
-                    <p className={`mb-2 text-xs font-semibold text-[#f6a6a6] ${isRTL ? "text-right" : "text-left"}`}>
+                    <p className={`mb-2 text-xs font-semibold text-[var(--accent)] ${isRTL ? "text-right" : "text-left"}`}>
                         {isRTL ? "متاحة الآن على Google Play" : "Now on Google Play"}
                     </p>
                 )}
@@ -450,7 +450,7 @@ export default function ProjectsSection() {
                 </p>
                 <div className={`flex flex-wrap gap-2 mb-4 ${isRTL ? "justify-end" : "justify-start"}`}>
                     {project.tags.slice(0, 3).map((tag) => (
-                        <span key={tag} className="theme-accent-label px-3 py-1 rounded-full bg-[#B32626]/10 text-[10px] font-medium">{tag}</span>
+                        <span key={tag} className="theme-accent-label px-3 py-1 rounded-full bg-[var(--accent)]/10 text-[10px] font-medium">{tag}</span>
                     ))}
                 </div>
 
@@ -461,7 +461,7 @@ export default function ProjectsSection() {
                             href={project.playStoreUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#771111] via-[#922020] to-[#B93232] px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-[#771111]/20 transition-shadow hover:shadow-[#B93232]/35"
+                            className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[var(--primary-end)] via-[var(--primary-start)] to-[var(--primary-start)] px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-[var(--primary-end)]/20 transition-shadow hover:shadow-[var(--accent)]/35"
                         >
                             <Image src="/assets/tech/google-play.svg" alt="" width={18} height={18} />
                             Google Play
@@ -472,7 +472,7 @@ export default function ProjectsSection() {
                             href={project.liveUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className={`flex flex-1 items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-[#771111] via-[#922020] to-[#B93232] text-white text-sm font-semibold shadow-lg shadow-[#771111]/20 hover:shadow-[#B93232]/35 transition-shadow ${isRTL ? "flex-row-reverse" : ""}`}
+                            className={`flex flex-1 items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-[var(--primary-end)] via-[var(--primary-start)] to-[var(--primary-start)] text-white text-sm font-semibold shadow-lg shadow-[var(--primary-end)]/20 hover:shadow-[var(--accent)]/35 transition-shadow ${isRTL ? "flex-row-reverse" : ""}`}
                         >
                             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
@@ -485,7 +485,7 @@ export default function ProjectsSection() {
                             href={project.githubUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className={`flex flex-1 items-center justify-center gap-2 px-4 py-3 rounded-xl border border-[#B32626]/50 text-[var(--foreground)] text-sm font-semibold hover:bg-[#B32626]/10 transition-colors ${isRTL ? "flex-row-reverse" : ""}`}
+                            className={`flex flex-1 items-center justify-center gap-2 px-4 py-3 rounded-xl border border-[var(--accent)]/50 text-[var(--foreground)] text-sm font-semibold hover:bg-[var(--accent)]/10 transition-colors ${isRTL ? "flex-row-reverse" : ""}`}
                         >
                             <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
                                 <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.79-.26.79-.58v-2.23c-3.34.72-4.03-1.42-4.03-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23A11.5 11.5 0 0112 6.84c1.02 0 2.05.14 3 .4 2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.19.69.8.57A12 12 0 0012 0z" />
@@ -501,12 +501,12 @@ export default function ProjectsSection() {
     return (
         <section id="projects" className="relative py-16 sm:py-20 overflow-hidden">
             <div className="absolute inset-0 bg-grid opacity-30 pointer-events-none" />
-            <div className="absolute left-0 bottom-0 w-80 sm:w-[600px] h-80 sm:h-[600px] bg-gradient-to-tr from-[#B32626]/10 to-transparent blur-3xl pointer-events-none" />
+            <div className="absolute left-0 bottom-0 w-80 sm:w-[600px] h-80 sm:h-[600px] bg-gradient-to-tr from-[var(--primary-start)]/10 to-transparent blur-3xl pointer-events-none" />
 
             <div className="container mx-auto px-6 sm:px-8 lg:px-12 relative z-10" ref={ref}>
                 {/* Section Header */}
                 <motion.div initial={{ opacity: 0 }} animate={isInView ? { opacity: 1 } : {}} transition={{ duration: 0.4 }} className="text-center mb-10">
-                    <span className="theme-accent-label inline-block px-4 py-2 rounded-full bg-[#B32626]/10 text-xs font-medium mb-3">{t("myPortfolio")}</span>
+                    <span className="theme-accent-label inline-block px-4 py-2 rounded-full bg-[var(--accent)]/10 text-xs font-medium mb-3">{t("myPortfolio")}</span>
                     <h2 className="text-3xl sm:text-4xl font-bold mb-3">
                         <span className="section-heading-text">{t("featuredProjects")}</span>
                     </h2>
@@ -520,8 +520,8 @@ export default function ProjectsSection() {
                             key={category}
                             onClick={() => setActiveFilter(categoryMap[category] || category)}
                             className={`px-5 py-2 rounded-full font-medium text-xs sm:text-sm transition-all ${activeFilter === (categoryMap[category] || category)
-                                ? "bg-gradient-to-r from-[#771111] via-[#922020] to-[#B93232] text-white shadow-lg shadow-[#771111]/30"
-                                : "bg-[var(--background-glass)] text-[var(--foreground-muted)] border border-[var(--border-color)] hover:border-[#B32626]/50"
+                                ? "bg-gradient-to-r from-[var(--primary-end)] via-[var(--primary-start)] to-[var(--primary-start)] text-white shadow-lg shadow-[var(--primary-end)]/30"
+                                : "bg-[var(--background-glass)] text-[var(--foreground-muted)] border border-[var(--border-color)] hover:border-[var(--accent)]/50"
                                 }`}
                         >
                             {category}
@@ -551,8 +551,8 @@ export default function ProjectsSection() {
                                 key={index}
                                 onClick={() => scrollToSlide(index)}
                                 className={`w-2 h-2 rounded-full transition-all ${activeSlide === index
-                                    ? 'w-6 bg-gradient-to-r from-[#B32626] to-[#771111]'
-                                    : 'bg-[var(--border-color)] hover:bg-[#B32626]/50'
+                                    ? 'w-6 bg-gradient-to-r from-[var(--primary-start)] to-[var(--primary-end)]'
+                                    : 'bg-[var(--border-color)] hover:bg-[var(--accent)]/50'
                                     }`}
                                 aria-label={`Go to slide ${index + 1}`}
                             />
@@ -586,7 +586,7 @@ export default function ProjectsSection() {
                         href="https://github.com/MSR7799"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`inline-flex items-center cursor-pointer gap-2 px-6 py-3 rounded-full border-2 border-[var(--border-color)] text-[var(--foreground)] font-medium hover:border-[#B32626] hover:bg-[#B32626]/10 transition-all ${isRTL ? "flex-row-reverse" : ""}`}
+                        className={`inline-flex items-center cursor-pointer gap-2 px-6 py-3 rounded-full border-2 border-[var(--border-color)] text-[var(--foreground)] font-medium hover:border-[var(--accent)] hover:bg-[var(--accent)]/10 transition-all ${isRTL ? "flex-row-reverse" : ""}`}
                     >
                         {t("viewMoreGithub")}
                         <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" /></svg>
@@ -618,7 +618,7 @@ export default function ProjectsSection() {
                             <button
                                 type="button"
                                 onClick={closeProjectPreview}
-                                className="absolute right-3 top-3 z-20 grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-black/60 p-0 text-white backdrop-blur-md transition-colors hover:bg-[#771111]"
+                                className="absolute right-3 top-3 z-20 grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-black/60 p-0 text-white backdrop-blur-md transition-colors hover:bg-[var(--primary-end)]"
                                 aria-label={isRTL ? "إغلاق الصورة" : "Close image"}
                             >
                                 <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -666,7 +666,7 @@ export default function ProjectsSection() {
                                             href={selectedProject.playStoreUrl}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#771111] via-[#922020] to-[#B93232] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#771111]/25"
+                                            className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[var(--primary-end)] via-[var(--primary-start)] to-[var(--primary-start)] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[var(--primary-end)]/25"
                                         >
                                             <Image src="/assets/tech/google-play.svg" alt="" width={18} height={18} />
                                             Google Play
@@ -677,7 +677,7 @@ export default function ProjectsSection() {
                                             href={selectedProject.liveUrl}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#771111] via-[#922020] to-[#B93232] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#771111]/25"
+                                            className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[var(--primary-end)] via-[var(--primary-start)] to-[var(--primary-start)] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[var(--primary-end)]/25"
                                         >
                                             <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
@@ -690,7 +690,7 @@ export default function ProjectsSection() {
                                             href={selectedProject.githubUrl}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--border-color)] px-6 py-3 text-sm font-semibold text-[var(--foreground)] transition-colors hover:border-[#B32626] hover:bg-[#B32626]/10"
+                                            className="inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--border-color)] px-6 py-3 text-sm font-semibold text-[var(--foreground)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)]/10"
                                         >
                                             {isRTL ? "الكود المصدري" : "Source Code"}
                                         </a>
