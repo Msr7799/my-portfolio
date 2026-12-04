@@ -56,12 +56,14 @@ export default function HeroSection() {
   const reduced = useReducedMotionPreference();
   const { scrollYProgress } = useScroll({ target: targetRef, offset: ["start start", "end end"] });
   const [chapter, setChapter] = useState(0);
+  const [productsReady, setProductsReady] = useState(false);
   const chapterRef = useRef(0);
   useMotionValueEvent(scrollYProgress, "change", value => {
     const next = value < 0.28 ? 0 : value < 0.65 ? 1 : 2;
     if (chapterRef.current !== next) {
       chapterRef.current = next;
       setChapter(next);
+      if (next > 0) setProductsReady(true);
     }
   });
   const activeChapter = reduced ? 0 : chapter;
@@ -139,10 +141,10 @@ export default function HeroSection() {
               <motion.div className="story-product" style={reduced ? { opacity: 1 } : { opacity: productOpacity, scale: productScale, rotateY: productRotate, y: productY }} aria-hidden={!reduced && activeChapter !== 2}>
                 <div className="story-browser">
                   <div className="story-browser-bar"><span className="story-browser-dots"><i /><i /><i /></span><span>scanner-plusx.vercel.app</span><ArrowUpRight size={12} /></div>
-                  <div className="story-browser-screen"><Image src="/assets/PROJECTS/scanner-plusx-website-screenshot.png" alt={isRTL ? "مشروعي: موقع ScannerPlusX" : "My project: ScannerPlusX website"} fill sizes="(max-width: 767px) 85vw, 550px" className="object-cover object-top" /></div>
+                  <div className="story-browser-screen">{(productsReady || reduced) && <Image loading="lazy" src="/assets/PROJECTS/scanner-plusx-website-screenshot.png" alt={isRTL ? "مشروعي: موقع ScannerPlusX" : "My project: ScannerPlusX website"} fill sizes="(max-width: 767px) 85vw, 550px" className="object-cover object-top" />}</div>
                   <div className="story-browser-base" />
                 </div>
-                <motion.div className="story-phone" style={reduced ? undefined : { y: phoneY }}><div className="story-phone-island" /><Image src="/assets/PROJECTS/BrickBreakerBall.png" alt={isRTL ? "مشروعي: لعبة Brick Breaker Ball" : "My project: Brick Breaker Ball"} fill sizes="(max-width: 767px) 90px, 130px" className="object-cover object-top" /></motion.div>
+                <motion.div className="story-phone" style={reduced ? undefined : { y: phoneY }}><div className="story-phone-island" />{(productsReady || reduced) && <Image loading="lazy" src="/assets/PROJECTS/BrickBreakerBall.png" alt={isRTL ? "مشروعي: لعبة Brick Breaker Ball" : "My project: Brick Breaker Ball"} fill sizes="(max-width: 767px) 90px, 130px" className="object-cover object-top" />}</motion.div>
                 <span className="story-product-caption">WEB <span>+</span> MOBILE <span>+</span> IDEAS BROUGHT TO LIFE</span>
               </motion.div>
               <span className="story-stage-coordinate" aria-hidden="true">{reduced ? "03" : `0${activeChapter + 1}`} <span>/ 03</span></span>

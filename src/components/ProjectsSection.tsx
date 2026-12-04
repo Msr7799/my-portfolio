@@ -365,18 +365,29 @@ export default function ProjectsSection() {
     // Handle scroll to update active slide indicator
     const handleScroll = useCallback(() => {
         if (carouselRef.current) {
-            const scrollLeft = carouselRef.current.scrollLeft;
-            const cardWidth = carouselRef.current.offsetWidth * 0.85;
-            const newActiveSlide = Math.round(scrollLeft / cardWidth);
-            setActiveSlide(Math.min(newActiveSlide, filteredProjects.length - 1));
+            const container = carouselRef.current;
+            if (window.matchMedia("(min-width: 640px)").matches) return;
+            const center = container.getBoundingClientRect().left + container.clientWidth / 2;
+            let nearest = 0, distance = Infinity;
+            Array.from(container.children).forEach((card, index) => {
+                const rect = card.getBoundingClientRect();
+                const delta = Math.abs(rect.left + rect.width / 2 - center);
+                if (delta < distance) { nearest = index; distance = delta; }
+            });
+            setActiveSlide(Math.min(nearest, Math.max(0, filteredProjects.length - 1)));
         }
     }, [filteredProjects.length]);
 
     // Scroll to specific slide
     const scrollToSlide = (index: number) => {
         if (carouselRef.current) {
-            const cardWidth = carouselRef.current.offsetWidth * 0.85;
-            carouselRef.current.scrollTo({ left: index * cardWidth, behavior: 'smooth' });
+            const container = carouselRef.current;
+            const card = container.children[index];
+            if (!card) return;
+            const rect = card.getBoundingClientRect();
+            const parent = container.getBoundingClientRect();
+            const left = rect.left + rect.width / 2 - (parent.left + parent.width / 2);
+            container.scrollBy({ left, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
         }
     };
 
@@ -410,8 +421,8 @@ export default function ProjectsSection() {
     }, []);
 
     // Project Card Component
-    const ProjectCard = ({ project, isMobile = false }: { project: Project; isMobile?: boolean }) => (
-        <div className={`relative rounded-2xl overflow-hidden bg-[var(--background-glass)] border border-[var(--border-color)] backdrop-blur-xl transition-all duration-300 hover:border-[var(--accent)]/50 h-full flex flex-col ${isMobile ? 'min-w-[85%] snap-center' : ''}`}>
+    const renderProjectCard = (project: Project) => (
+        <div className={`relative rounded-2xl overflow-hidden bg-[var(--background-glass)] border border-[var(--border-color)] backdrop-blur-xl transition-colors duration-300 hover:border-[var(--accent)]/50 h-full flex flex-col`}>
             {/* Featured Badge */}
             {project.featured && (
                 <div className={`absolute top-3 ${isRTL ? "left-3" : "right-3"} z-10 px-2.5 py-1 rounded-full bg-gradient-to-r from-[var(--primary-start)] to-[var(--primary-end)] text-white text-[10px] font-medium shadow-lg`}>
@@ -426,7 +437,7 @@ export default function ProjectsSection() {
                 className="group/image relative block h-44 sm:h-52 w-full overflow-hidden p-0 cursor-pointer focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent)]"
                 aria-label={`${isRTL ? "تكبير صورة" : "Enlarge image for"} ${isRTL ? project.titleAr : project.title}`}
             >
-                <Image src={project.image} alt={project.title} fill className="object-cover transition-transform duration-500 group-hover/image:scale-105" unoptimized={project.image.endsWith('.gif')} />
+                <Image src={project.image} alt={project.title} fill sizes="(max-width: 639px) 85vw, (max-width: 1023px) 50vw, 420px" loading="lazy" className="object-cover transition-transform duration-500 group-hover/image:scale-105" unoptimized={project.image.endsWith('.gif')} />
                 <div className="absolute inset-0 bg-gradient-to-t from-[var(--background)] via-transparent to-transparent opacity-60" />
                 <span className="absolute bottom-3 right-3 grid h-9 w-9 place-items-center rounded-full bg-black/55 text-white opacity-0 backdrop-blur-md transition-opacity group-hover/image:opacity-100 group-focus-visible/image:opacity-100">
                     <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -529,23 +540,23 @@ export default function ProjectsSection() {
                     ))}
                 </motion.div>
 
-                {/* Mobile Carousel - Only visible on small screens */}
-                <div className="sm:hidden">
+                {/* One responsive list: native carousel on phones and grid on desktop. */}
+                <div>
                     <div
                         ref={carouselRef}
                         onScroll={handleScroll}
-                        className="flex gap-4 overflow-x-auto snap-x snap-mandatory scrollbar-hide pb-4 -mx-6 px-6"
+                        className="flex gap-4 overflow-x-auto snap-x snap-mandatory scrollbar-hide pb-4 -mx-6 px-6 sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-6 sm:overflow-visible sm:mx-0 sm:px-0 sm:pb-0 sm:snap-none"
                         style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
                     >
                         {filteredProjects.map((project) => (
-                            <div key={project.id} className="min-w-[85%] snap-center">
-                                <ProjectCard project={project} isMobile={true} />
+                            <div key={project.id} className="min-w-[85%] snap-center sm:min-w-0 group">
+                                {renderProjectCard(project)}
                             </div>
                         ))}
                     </div>
 
                     {/* Dots Navigation */}
-                    <div className="flex justify-center gap-2 mt-4">
+                    <div className="flex flex-wrap justify-center gap-2 mt-4 sm:hidden">
                         {filteredProjects.map((_, index) => (
                             <button
                                 key={index}
@@ -560,7 +571,7 @@ export default function ProjectsSection() {
                     </div>
 
                     {/* Swipe Hint */}
-                    <p className="text-center text-[var(--foreground-subtle)] text-xs mt-3 flex items-center justify-center gap-1">
+                    <p className="text-center text-[var(--foreground-subtle)] text-xs mt-3 flex items-center justify-center gap-1 sm:hidden">
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16l-4-4m0 0l4-4m-4 4h18" />
                         </svg>
@@ -570,15 +581,6 @@ export default function ProjectsSection() {
                         </svg>
                     </p>
                 </div>
-
-                {/* Desktop Grid - Hidden on mobile */}
-                <motion.div initial={{ opacity: 0 }} animate={isInView ? { opacity: 1 } : {}} transition={{ duration: 0.4, delay: 0.2 }} className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {filteredProjects.map((project) => (
-                        <div key={project.id} className="group">
-                            <ProjectCard project={project} />
-                        </div>
-                    ))}
-                </motion.div>
 
                 {/* View More */}
                 <motion.div initial={{ opacity: 0 }} animate={isInView ? { opacity: 1 } : {}} transition={{ duration: 0.4, delay: 0.3 }} className="text-center mt-12">

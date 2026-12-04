@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
-import { IconCloud } from "@/components/ui/icon-cloud";
+import dynamic from "next/dynamic";
+const IconCloud = dynamic(() => import("@/components/ui/icon-cloud").then(m => m.IconCloud), { ssr: false });
 import { Progress, ProgressLabel, ProgressValue, ProgressTrack } from "@/components/ui/progress";
 
 interface PreloaderProps {
@@ -59,33 +60,37 @@ const facts = [
     "Developers learn new tech every 2-5 years."
 ];
 
+const introImages = images.slice(0, 6);
+
 export default function Preloader({ onComplete }: PreloaderProps) {
     const [currentFact, setCurrentFact] = useState(0);
     const [isVisible, setIsVisible] = useState(true);
     const [progress, setProgress] = useState(0);
 
     useEffect(() => {
-        // Change facts every 1.5 seconds
+        // Rotate short intro facts
         const factInterval = setInterval(() => {
             setCurrentFact((prev) => (prev + 1) % facts.length);
-        }, 1500);
+        }, 350);
 
-        // Progress animation - reaches 100% over 2.5 seconds
+        // Brief decorative intro progress
         const progressInterval = setInterval(() => {
             setProgress((prev) => {
                 if (prev >= 100) return 100;
-                return prev + 4;
+                return Math.min(100, prev + 20);
             });
         }, 100);
 
-        // Hide preloader after 2.5 seconds
+        // Hide the non-blocking intro
         const hideTimer = setTimeout(() => {
             setProgress(100);
             setIsVisible(false);
-            setTimeout(onComplete, 500);
-        }, 2500);
+            
+        }, 550);
 
+        const completeTimer = window.setTimeout(onComplete, 750);
         return () => {
+            clearTimeout(completeTimer);
             clearInterval(factInterval);
             clearInterval(progressInterval);
             clearTimeout(hideTimer);
@@ -93,23 +98,21 @@ export default function Preloader({ onComplete }: PreloaderProps) {
     }, [onComplete]);
 
     if (!isVisible) {
-        return (
-            <div className="fixed inset-0 z-50 bg-[var(--background)]/80 transition-opacity duration-500 opacity-0 pointer-events-none" />
-        );
+        return null;
     }
 
     return (
-        <div className="fixed inset-0 z-[100] bg-[var(--background)]/95 flex flex-col items-center justify-center">
+        <div aria-hidden="true" className="portfolio-intro pointer-events-none fixed bottom-4 left-1/2 -translate-x-1/2 z-[60] w-[min(320px,90vw)] rounded-2xl border border-[var(--border-color)] bg-[var(--background-card)] p-3 shadow-lg flex flex-col items-center justify-center">
             {/* IconCloud - Always rendered immediately */}
             <div
-                className="relative flex items-center justify-center mb-8 scale-110 sm:scale-125 md:scale-150"
-                style={{ width: '300px', height: '300px' }}
+                className="relative flex items-center justify-center mb-1"
+                style={{ width: '85px', height: '85px' }}
             >
-                <IconCloud images={images} />
+                <IconCloud images={introImages} />
             </div>
 
             {/* Progress Bar */}
-            <div className="w-full max-w-md px-8 mb-12">
+            <div className="w-full px-2 mb-2">
                 <Progress value={progress}>
                     <div className="flex items-center justify-between mb-3">
                         <ProgressLabel className="text-[var(--foreground-muted)] text-xs uppercase tracking-wider">
@@ -126,11 +129,11 @@ export default function Preloader({ onComplete }: PreloaderProps) {
 
             {/* Facts Area - with proper spacing from progress bar */}
             <div className="text-center max-w-md mx-auto px-4">
-                <p className="text-lg font-semibold text-[var(--foreground)] mb-3">Did you know?</p>
-                <div className="h-12 flex items-center justify-center">
+                <p className="text-xs font-semibold text-[var(--foreground)] mb-1">Did you know?</p>
+                <div className="min-h-8 flex items-center justify-center">
                     <p
                         key={currentFact}
-                        className="text-sm text-[var(--foreground-subtle)] leading-relaxed animate-fade-in"
+                        className="text-[10px] text-[var(--foreground-subtle)] leading-relaxed animate-fade-in"
                     >
                         {facts[currentFact]}
                     </p>
