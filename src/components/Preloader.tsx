@@ -85,7 +85,6 @@ export default function Preloader({ onComplete }: PreloaderProps) {
         const hideTimer = setTimeout(() => {
             setProgress(100);
             setIsVisible(false);
-            
         }, 550);
 
         const completeTimer = window.setTimeout(onComplete, 750);
@@ -103,7 +102,7 @@ export default function Preloader({ onComplete }: PreloaderProps) {
 
     return (
         <div aria-hidden="true" className="portfolio-intro pointer-events-none fixed bottom-4 left-1/2 -translate-x-1/2 z-[60] w-[min(320px,90vw)] rounded-2xl border border-[var(--border-color)] bg-[var(--background-card)] p-3 shadow-lg flex flex-col items-center justify-center">
-            {/* IconCloud - Always rendered immediately */}
+            {/* Decorative intro cloud, loaded separately */}
             <div
                 className="relative flex items-center justify-center mb-1"
                 style={{ width: '85px', height: '85px' }}
@@ -116,7 +115,7 @@ export default function Preloader({ onComplete }: PreloaderProps) {
                 <Progress value={progress}>
                     <div className="flex items-center justify-between mb-3">
                         <ProgressLabel className="text-[var(--foreground-muted)] text-xs uppercase tracking-wider">
-                            Loading Experience
+                            Welcome
                         </ProgressLabel>
                         <ProgressValue className="text-[var(--foreground)] font-mono text-sm" />
                     </div>

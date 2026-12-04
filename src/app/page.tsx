@@ -2,6 +2,7 @@
 
 import { useState, useCallback } from "react";
 import dynamic from "next/dynamic";
+import { useReducedMotionPreference } from "@/hooks/usePerformance";
 import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
 import AboutSection from "@/components/AboutSection";
@@ -14,12 +15,13 @@ const Preloader = dynamic(() => import("@/components/Preloader"), { ssr: false }
 
 export default function Home() {
   const [loading, setLoading] = useState(true);
+  const reducedMotion = useReducedMotionPreference();
 
   const finishIntro = useCallback(() => setLoading(false), []);
 
   return (
     <>
-      {loading && <Preloader onComplete={finishIntro} />}
+      {loading && !reducedMotion && <Preloader onComplete={finishIntro} />}
       <div>
         <Header />
         <main className="relative">
