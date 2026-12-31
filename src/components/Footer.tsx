@@ -99,6 +99,11 @@ export default function Footer() {
                     <p className="text-[var(--foreground-subtle)] text-[10px] sm:text-xs mt-2 opacity-70">
                         {t("builtWith")}
                     </p>
+                    <p className="mt-3 text-xs sm:text-sm">
+                        <Link href="/privacy" className="text-[var(--foreground-muted)] underline hover:text-[var(--foreground)]">
+                            {t("privacyPolicy")}
+                        </Link>
+                    </p>
 
                     {/* Hidden Visitor Counter - disguised as a subtle design element */}
                     {visitorCount !== null && (

@@ -110,6 +110,7 @@ const translations = {
 
         // Footer
         allRightsReserved: "All rights reserved.",
+        privacyPolicy: "Privacy Policy",
         builtWith: "Built with Next.js, TypeScript & Tailwind CSS",
     },
     ar: {
@@ -205,6 +206,7 @@ const translations = {
 
         // Footer
         allRightsReserved: "جميع الحقوق محفوظة.",
+        privacyPolicy: "سياسة الخصوصية",
         builtWith: "بُني بـ Next.js و TypeScript و Tailwind CSS",
     },
 };
