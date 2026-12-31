@@ -1,18 +1,23 @@
 "use client";
 
 import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useSyncExternalStore } from "react";
+import dynamic from "next/dynamic";
+import { useReducedMotionPreference } from "@/hooks/usePerformance";
 import Image from "next/image";
 import { useApp } from "@/context/AppContext";
 import { ClipboardList, MessageCircle, Palette, Briefcase, Handshake, Puzzle, BookOpen, Zap, Settings, Target, Rocket } from "lucide-react";
-import { IconCloud } from "@/components/ui/icon-cloud";
+const IconCloud = dynamic(() => import("@/components/ui/icon-cloud").then(m => m.IconCloud), { ssr: false });
+const cloudQuery = "(min-width: 1024px)";
+const subscribeCloud = (notify: () => void) => {
+    const media = window.matchMedia(cloudQuery);
+    media.addEventListener("change", notify);
+    return () => media.removeEventListener("change", notify);
+};
+const getCloud = () => window.matchMedia(cloudQuery).matches;
+const serverCloud = () => false;
 
-export default function SkillsSection() {
-    const { t, isRTL } = useApp();
-    const ref = useRef(null);
-    const isInView = useInView(ref, { once: true, amount: 0.2 });
-
-    const technologies = [
+const technologies = [
         { name: "JavaScript", icon: "/assets/tech/javascript.svg", category: "Languages" },
         { name: "TypeScript", icon: "/assets/tech/typescript.svg", category: "Languages" },
         { name: "CSS", icon: "/assets/tech/css.svg", category: "Languages" },
@@ -50,6 +55,17 @@ export default function SkillsSection() {
         { name: "Github", icon: "/assets/tech/github.svg", category: "Tools" },
         { name: "NeonDB", icon: "/assets/tech/neon-DB.svg", category: "Tools" },
     ];
+const cloudImages = technologies.map(t => t.icon);
+
+export default function SkillsSection() {
+    const { t, isRTL } = useApp();
+    const ref = useRef(null);
+    const cloudRef = useRef<HTMLDivElement>(null);
+    const cloudVisible = useInView(cloudRef, { margin: "120px", once: true });
+    const desktopCloud = useSyncExternalStore(subscribeCloud, getCloud, serverCloud);
+    const reducedMotion = useReducedMotionPreference();
+    const isInView = useInView(ref, { once: true, amount: 0.2 });
+
 
     const technicalSkills = [
         { name: t("fullStackDev"), level: 90 },
@@ -99,8 +115,8 @@ export default function SkillsSection() {
                         transition={{ duration: 0.5 }}
                         className="hidden lg:flex w-full lg:w-1/3 justify-center"
                     >
-                        <div className="w-[350px] h-[350px] relative">
-                            <IconCloud images={technologies.map(t => t.icon)} />
+                        <div ref={cloudRef} className="w-[350px] h-[350px] relative">
+                            {desktopCloud && cloudVisible && !reducedMotion && <IconCloud images={cloudImages} />}
                         </div>
                     </motion.div>
 
