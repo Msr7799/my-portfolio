@@ -12,7 +12,7 @@ import ThemeSwitch from "./ThemeSwitch";
 import { DesktopSiteLinksMenu, MobileSiteLinksMenu } from "./SiteLinksMenu";
 
 export default function Header() {
-  const { language, toggleLanguage, t, isRTL } = useApp();
+  const { language, t, isRTL } = useApp();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
@@ -109,16 +109,14 @@ export default function Header() {
         <div className={`flex items-center gap-2 ${isRTL ? "flex-row-reverse" : ""}`}>
           {weatherReady && <WeatherWidget />}
           {/* Language Toggle */}
-          <motion.button
-            onClick={toggleLanguage}
-            type="button"
+          <motion.a href={isRTL ? "/" : "/ar"}
             aria-label={isRTL ? "Switch to English" : "التبديل إلى العربية"}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             className="w-10 h-10 p-0 rounded-xl bg-[var(--background-glass)] border border-[var(--border-color)] flex items-center justify-center text-sm font-bold hover:border-[var(--accent)]/50 transition-all"
           >
             {language === "en" ? "ع" : "EN"}
-          </motion.button>
+          </motion.a>
 
           <ThemeSwitch />
 

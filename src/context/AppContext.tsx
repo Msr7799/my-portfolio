@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { createContext, useContext, useState, useEffect, ReactNode } from "react";
 
 type Theme = "light" | "dark";
@@ -34,7 +35,7 @@ const translations = {
         role2: "Cybersecurity Technician",
         role3: "Mobile App Developer",
         role4: "UI/UX Designer",
-        heroDescription: "Former military officer with 11 years of experience, now a passionate developer building modern web applications, mobile apps, and secure systems. Based in Bahrain.",
+        heroDescription: "I build bilingual websites, Android apps and mobile games in Bahrain. Explore Scanner Plus X and Brick Breaker Ball, or tell me about your project.",
         viewMyWork: "View My Work",
         contactMe: "Contact Me",
         yearsExperience: "Professional Experience",
@@ -130,7 +131,7 @@ const translations = {
         role2: "تقني أمن سيبراني",
         role3: "مطور تطبيقات الجوال",
         role4: "مصمم UI/UX",
-        heroDescription: "ضابط عسكري   بخبرة 11 عامًا، الآن مطور متحمس لبناء تطبيقات الويب الحديثة وتطبيقات الجوال والأنظمة الآمنة. مقيم في البحرين.",
+        heroDescription: "أنا مبرمج مواقع وتطبيقات وألعاب في البحرين. أطور مواقع بالعربية والإنجليزية وتطبيقات أندرويد. شوف مشاريعي المنشورة أو كلّمني عن فكرتك.",
         viewMyWork: "شاهد أعمالي",
         contactMe: "تواصل معي",
         yearsExperience: "الخبرة المهنية",
@@ -215,16 +216,20 @@ const AppContext = createContext<AppContextType | undefined>(undefined);
 
 export function AppProvider({ children }: { children: ReactNode }) {
     const [theme, setTheme] = useState<Theme>("dark");
-    const [language, setLanguage] = useState<Language>("en");
+    const pathname = usePathname() || "/";
+    const language: Language = pathname.split("/")[1] === "ar" ? "ar" : "en";
+    const setLanguage = (lang: Language) => {
+        if (lang === language) return;
+        const path = pathname === "/privacy" ? "/ar/privacy" : lang === "ar" ? "/ar" + (pathname === "/" ? "" : pathname) : pathname.slice(3) || "/";
+        window.location.assign(path + window.location.search + window.location.hash);
+    };
     const [settingsLoaded, setSettingsLoaded] = useState(false);
 
     useEffect(() => {
         const savedSettingsTimer = window.setTimeout(() => {
             // The pre-paint script restores validated settings, even if storage is unavailable.
             const savedTheme = document.documentElement.dataset.theme;
-            const savedLanguage = document.documentElement.lang;
             if (savedTheme === "light" || savedTheme === "dark") setTheme(savedTheme);
-            if (savedLanguage === "ar" || savedLanguage === "en") setLanguage(savedLanguage);
             setSettingsLoaded(true);
         }, 0);
 
@@ -245,7 +250,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     }, [language, settingsLoaded]);
 
     const toggleTheme = () => setTheme(previous => previous === "dark" ? "light" : "dark");
-    const toggleLanguage = () => setLanguage(previous => previous === "en" ? "ar" : "en");
+    const toggleLanguage = () => setLanguage(language === "en" ? "ar" : "en");
 
     const t = (key: string): string => {
         return translations[language][key as keyof typeof translations.en] || key;
