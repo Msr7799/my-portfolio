@@ -212,7 +212,7 @@ export default function WeatherWidget() {
     useEffect(() => {
         if (mounted) {
             fetchWeather();
-            const interval = setInterval(fetchWeather, 10 * 60 * 1000);
+            const interval = setInterval(() => { if (!document.hidden) void fetchWeather(); }, 10 * 60 * 1000);
             return () => clearInterval(interval);
         }
     }, [mounted, fetchWeather]);

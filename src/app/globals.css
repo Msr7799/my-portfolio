@@ -2,76 +2,7 @@
 
 @import "tailwindcss";
 
-/* ===== Google Sans Font ===== */
-@font-face {
-  font-family: "Google Sans";
-  src: url("/fonts/Google_Sans/static/GoogleSans-Regular.ttf")
-    format("truetype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Google Sans";
-  src: url("/fonts/Google_Sans/static/GoogleSans-Italic.ttf") format("truetype");
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Google Sans";
-  src: url("/fonts/Google_Sans/static/GoogleSans-Medium.ttf") format("truetype");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Google Sans";
-  src: url("/fonts/Google_Sans/static/GoogleSans-MediumItalic.ttf")
-    format("truetype");
-  font-weight: 500;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Google Sans";
-  src: url("/fonts/Google_Sans/static/GoogleSans-SemiBold.ttf")
-    format("truetype");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Google Sans";
-  src: url("/fonts/Google_Sans/static/GoogleSans-SemiBoldItalic.ttf")
-    format("truetype");
-  font-weight: 600;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Google Sans";
-  src: url("/fonts/Google_Sans/static/GoogleSans-Bold.ttf") format("truetype");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Google Sans";
-  src: url("/fonts/Google_Sans/static/GoogleSans-BoldItalic.ttf")
-    format("truetype");
-  font-weight: 700;
-  font-style: italic;
-  font-display: swap;
-}
-
+/* Reuse optimized, self-hosted Geist WOFF2 instead of multi-megabyte TTFs. */
 /* ===== IBM Plex Sans Arabic Font ===== */
 @font-face {
   font-family: "IBM Plex Sans Arabic";
@@ -184,7 +115,7 @@
 [dir="rtl"] body {
   font-family:
     "IBM Plex Sans Arabic",
-    "Google Sans",
+    var(--font-geist-sans),
     system-ui,
     -apple-system,
     sans-serif;
@@ -229,10 +160,9 @@ body {
     radial-gradient(ellipse at 90% 6%, rgba(20, 123, 120, 0.18), transparent 42%),
     radial-gradient(ellipse at 5% 48%, rgba(20, 123, 120, 0.08), transparent 35%),
     var(--background);
-  background-attachment: fixed;
+  background-attachment: scroll;
   color: var(--foreground);
   font-family:
-    "Google Sans",
     var(--font-geist-sans),
     system-ui,
     -apple-system,
@@ -782,22 +712,10 @@ textarea {
 .animate-shimmer,
 .animate-gradient,
 .animate-rotate {
-  will-change: transform, opacity;
-  transform: translateZ(0);
   backface-visibility: hidden;
 }
 
-/* Optimize image rendering */
-img {
-  content-visibility: auto;
-}
 
-/* Layer promotion for smoother animations */
-.glass-card,
-.card-hover {
-  transform: translateZ(0);
-  will-change: transform, box-shadow;
-}
 
 /* Optimize font rendering */
 body {
@@ -864,7 +782,7 @@ section {
   display: flex;
   align-items: center;
   color: #f0f0ea;
-  font-family: "Google Sans", sans-serif;
+  font-family: var(--font-geist-sans), sans-serif;
   font-size: 9px;
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -1293,3 +1211,45 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   background-image: none;
   -webkit-text-fill-color: #15803d;
 }
+
+/* Charcoal gradient; green is an accent, not the base color. */
+:root:not([data-theme="light"]) {
+  --primary-start: #386451;
+  --primary-end: #17251f;
+  --accent: #9ab9a8;
+  --accent-cyan: #7c9d8c;
+  --accent-pink: #386451;
+  --accent-gold: #bdc5c0;
+  --background: #050505;
+  --background-secondary: #141618;
+  --background-card: rgba(23, 25, 25, .96);
+  --background-glass: rgba(22, 24, 24, .94);
+  --foreground: #f2f3f2;
+  --foreground-muted: #c0c5c2;
+  --foreground-subtle: #a0aaa5;
+  --border-color: rgba(190, 202, 196, .17);
+  --border-glow: rgba(124, 157, 140, .45);
+  --shadow-glow: 0 18px 48px rgba(0,0,0,.35);
+}
+:root:not([data-theme="light"]) body {
+  background: linear-gradient(145deg, #050505 0%, #141618 65%, #101713 100%);
+  background-color: #050505;
+}
+:root:not([data-theme="light"]) .story-backdrop {
+  background: radial-gradient(ellipse at 82% 48%, #38645124, transparent 54%), linear-gradient(135deg, #050505 0%, #141618 68%, #101b16 100%);
+}
+:root:not([data-theme="light"]) .story-stage-light { background: radial-gradient(ellipse, #38645124, transparent 65%); }
+:root:not([data-theme="light"]) .story-browser { background: linear-gradient(140deg, #444946, #202322 36%, #090a0a); }
+:root:not([data-theme="light"]) .story-browser-base { background: linear-gradient(#606965, #252927 50%, #111513); }
+:root:not([data-theme="light"]) .story-portrait { background: linear-gradient(150deg, #474d4a66, #151917); }
+:root:not([data-theme="light"]) .story-assembly-layer { background: linear-gradient(135deg, #202322, #17251f); }
+:root:not([data-theme="light"]) .theme-stat-number--green { color: #9ab9a8; -webkit-text-fill-color: #9ab9a8; }
+:root:not([data-theme="light"]) .theme-switch-track { background: #141618; border-color: #353a37; }
+@media (max-width: 1023px), (pointer: coarse) {
+  .bg-noise { position: absolute; background-size: 200px 200px; opacity: .012; }
+  .glass, .glass-card, [class*="backdrop-blur"] { -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+  .story-fine-grid { mask-image: none; opacity: .35; }
+  .story-portrait, .story-browser, .story-phone, .story-tech-tile, .story-assembly-layer { box-shadow: 0 8px 22px #0005; }
+  .story-phase, .glass-card, .card-hover { will-change: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .portfolio-intro { display: none; } }
