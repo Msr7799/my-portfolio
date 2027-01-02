@@ -140,7 +140,7 @@ export default function PrivacyContent() {
   return (
     <main className={`mx-auto w-full max-w-3xl px-6 py-10 sm:px-8 sm:py-16 ${isRTL ? "font-cairo" : ""}`}>
       <div className="mb-10 flex items-center justify-between gap-4 text-sm">
-        <Link href="/" className="text-[var(--foreground-muted)] underline hover:text-[var(--foreground)]">
+        <Link href={isRTL ? "/ar" : "/"} className="text-[var(--foreground-muted)] underline hover:text-[var(--foreground)]">
           {text.back}
         </Link>
         <button

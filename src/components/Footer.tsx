@@ -100,7 +100,7 @@ export default function Footer() {
                         {t("builtWith")}
                     </p>
                     <p className="mt-3 text-xs sm:text-sm">
-                        <Link href="/privacy" className="text-[var(--foreground-muted)] underline hover:text-[var(--foreground)]">
+                        <Link href={isRTL ? "/ar/privacy" : "/privacy"} className="text-[var(--foreground-muted)] underline hover:text-[var(--foreground)]">
                             {t("privacyPolicy")}
                         </Link>
                     </p>
