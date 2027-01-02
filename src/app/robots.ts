@@ -1,11 +1,12 @@
-import { MetadataRoute } from 'next'
- 
+import type { MetadataRoute } from "next";
+import { origin } from "@/directory";
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
-      userAgent: '*',
-      allow: '/',
+      userAgent: "*",
+      allow: "/",
     },
-    sitemap: 'https://portfolio-msr-bh.vercel.app/sitemap.xml',
-  }
+    sitemap: `${origin}/sitemap.xml`,
+  };
 }

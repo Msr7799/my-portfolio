@@ -10,7 +10,7 @@ export const entries = [
     "في مشروع دليلي البحرين استخدمت البيانات المفتوحة حتى يقدر الزائر يلقى المحلات والأماكن. ولما أصمم موقع لخدمة محلية، أبدأ بتحديد المعلومات اللي يحتاجها العميل قبل ما يتواصل معاك.",
     "I use Next.js and TypeScript for responsive pages, with Arabic reading order, keyboard navigation and clear links between language versions. Send your page list and the action you want visitors to take.",
     "أستخدم Next.js وTypeScript لبناء صفحات تناسب الجوال، وأراعي اتجاه القراءة والتنقل بلوحة المفاتيح والروابط بين اللغتين. أرسل لي الصفحات المطلوبة والخطوة اللي تبي الزائر يسويها.",
-    "https://dalilybh.vercel.app/",
+    "/projects/dalily-bahrain",
     "Dalily Bahrain"
   ],
   [
@@ -39,31 +39,4 @@ export const entries = [
     "/projects/brick-breaker-ball",
     "Brick Breaker Ball"
   ],
-  [
-    "projects/brick-breaker-ball",
-    "Brick Breaker Ball",
-    "Brick Breaker Ball",
-    "An Android arcade game I developed with Kotlin and LibGDX. Two modes use the same bricks but give the player different decisions.",
-    "لعبة أركيد لأندرويد طوّرتها باستخدام Kotlin وLibGDX. نفس الطوب يعطي اللاعب تجربتين مختلفتين حسب طريقة التحكم.",
-    "In Classic mode, you position a paddle to keep the ball in play. In Volley mode, you choose a launch angle for a sequence of balls. The first mode rewards timing and the second rewards planning.",
-    "في النمط الكلاسيكي تحرّك المضرب في الوقت المناسب حتى ما تفقد الكرة. في نمط Volley تختار زاوية إطلاق مجموعة من الكرات وتحسب الارتدادات قبل الرمية.",
-    "I worked on ball movement, touch input and level progression. The game includes themed worlds, power-ups and collectible balls.",
-    "اشتغلت على حركة الكرات واستجابة اللمس وتدرّج المراحل. اللعبة تشمل عوالم متنوعة وقدرات إضافية وكرات تقدر تجمعها أثناء اللعب.",
-    "https://play.google.com/store/apps/details?id=com.forgepulse.brickbreakerball",
-    "Google Play"
-  ],
-  [
-    "projects/scanner-plus-x",
-    "Scanner Plus X",
-    "Scanner Plus X",
-    "An Android document scanner for creating PDFs from paper documents, extracting text and managing scans on a phone.",
-    "تطبيق أندرويد لمسح المستندات الورقية وتحويلها إلى PDF واستخراج النصوص وإدارة المستندات على الهاتف.",
-    "A receipt and a multi-page document call for different outputs. Scanner Plus X lets you produce a PDF when layout matters or extract text with optical character recognition when you need to copy the words.",
-    "إذا عندك مستند من عدة صفحات وتبي تحافظ على تنسيقه، تقدر تحفظه بصيغة PDF. وإذا تبي تنسخ الكلام من صورة، استخدم ميزة التعرّف الضوئي على النصوص OCR.",
-    "I also built the multilingual product website to explain the scanning and PDF tools. You can explore the features there or open the Android listing below.",
-    "طوّرت كذلك موقعًا متعدد اللغات يشرح أدوات المسح وملفات PDF. تقدر تستعرض المزايا في موقع التطبيق أو تفتح صفحته في متجر أندرويد.",
-    "https://play.google.com/store/apps/details?id=com.scannerplusx.app",
-    "Google Play"
-  ]
 ];
-export const paths = ["", ...entries.map(row => "/" + row[0])].flatMap(path => [path || "/", "/ar" + path]);

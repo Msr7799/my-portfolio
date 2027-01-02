@@ -1,67 +1,39 @@
 "use client";
 
 import { NavigationMenu } from "@animate-ui/react/primitives/radix-ui";
-import { ChevronDown, ExternalLink } from "lucide-react";
-import { MAHJONG_TIDE_WEBSITE } from "@/lib/project-links";
+import { ChevronDown, ChevronRight } from "lucide-react";
+import Link from "next/link";
+import { projectPath, projects } from "@/lib/projects";
 
-type Site = {
-  name: string;
-  nameAr: string;
-  href: string;
-};
-
-type SiteGroup = {
-  title: string;
-  titleAr: string;
-  sites: Site[];
-};
-
-const siteGroups: SiteGroup[] = [
+const siteGroups = [
   {
     title: "Featured websites",
     titleAr: "مواقع مميزة",
-    sites: [
-      { name: "Mahjong Tide", nameAr: "موقع لعبة ماهجونغ تايد", href: MAHJONG_TIDE_WEBSITE },
-      { name: "Quran Website", nameAr: "موقع القرآن الكريم", href: "https://msr-quran-app.vercel.app" },
-      { name: "ScannerPlusX", nameAr: "موقع ScannerPlusX", href: "https://scanner-plusx.vercel.app" },
-      { name: "Brick Breaker Ball", nameAr: "موقع Brick Breaker Ball", href: "https://bricks-breaker-ball.vercel.app" },
-      { name: "Movies Player", nameAr: "مشغل الأفلام", href: "https://movies-player-hls.vercel.app" },
-      { name: "Marbella Tan", nameAr: "متجر ماربيلا تان", href: "https://marbella-tan.vercel.app" },
-      { name: "Dalily Bahrain", nameAr: "دليلي البحرين", href: "https://dalilybh.vercel.app" },
-      { name: "All Weather", nameAr: "موقع All Weather", href: "https://all-weather-bh.vercel.app" },
-    ],
+    slugs: ["mahjong-tide-website", "quran-website", "scanner-plus-x-website", "brick-breaker-ball-website", "cinema-player", "marbella-tan", "dalily-bahrain", "all-weather"],
   },
   {
     title: "Tools & learning",
     titleAr: "أدوات وتعلّم",
-    sites: [
-      { name: "World Map 3D", nameAr: "خريطة العالم 3D", href: "https://world-map-3-d.vercel.app" },
-      { name: "Scientific Calculator", nameAr: "الآلة الحاسبة العلمية", href: "https://advanced-calculator-casio.vercel.app" },
-      { name: "World Clock", nameAr: "الساعة العالمية", href: "https://world-clock-real-time.vercel.app" },
-      { name: "Dream Interpretation", nameAr: "تفسير الأحلام", href: "https://tafseer-ala7lam.vercel.app" },
-      { name: "AI Resume Builder", nameAr: "منشئ السيرة الذاتية", href: "https://ai-resume-bh.vercel.app" },
-      { name: "Guess the Word", nameAr: "خمّن الكلمة", href: "https://guess-the-word-brown-one.vercel.app" },
-    ],
+    slugs: ["world-map-3d", "scientific-calculator", "world-clock", "dream-interpretation", "ai-resume-builder", "guess-the-word"],
   },
   {
     title: "More projects",
     titleAr: "مشاريع أخرى",
-    sites: [
-      { name: "Amwaj Resorts", nameAr: "منتجعات أمواج", href: "https://bh-amwaj-resorts.vercel.app" },
-      { name: "Collactions", nameAr: "منصة Collactions", href: "https://collactions.vercel.app" },
-      { name: "Law Office", nameAr: "مكتب عبدالرحمن للمحاماة", href: "https://abdulrahman-lawyer-bh.vercel.app" },
-      { name: "PSM Lite", nameAr: "منصة PSM Lite", href: "https://psm-lite.vercel.app" },
-      { name: "Media Detector Pro", nameAr: "Media Detector Pro", href: "https://media-downloder-pro.vercel.app" },
-      { name: "Chat UI", nameAr: "واجهة المحادثة", href: "https://chat-ui-nine-sooty.vercel.app" },
-    ],
+    slugs: ["amwaj-resorts", "collactions", "law-office", "pms-lite", "media-detector-pro", "chat-ui", "brick-breaker-mcp"],
   },
-];
+].map(group => ({
+  ...group,
+  sites: group.slugs.flatMap(slug => {
+    const project = projects.find(item => item.slug === slug);
+    return project ? [project] : [];
+  }),
+}));
 
-function SiteLabel({ site, isRTL }: { site: Site; isRTL: boolean }) {
+function SiteLabel({ site, isRTL }: { site: (typeof projects)[number]; isRTL: boolean }) {
   return (
     <>
-      <span className="min-w-0 break-words">{isRTL ? site.nameAr : site.name}</span>
-      <ExternalLink className="size-3.5 shrink-0 opacity-60" aria-hidden="true" />
+      <span className="min-w-0 break-words">{isRTL ? site.titleAr : site.title}</span>
+      <ChevronRight className="size-3.5 shrink-0 opacity-60 rtl:rotate-180" aria-hidden="true" />
     </>
   );
 }
@@ -84,14 +56,12 @@ export function DesktopSiteLinksMenu({ isRTL }: { isRTL: boolean }) {
                   </h2>
                   <ul className="space-y-1">
                     {group.sites.map((site) => (
-                      <li key={site.href}>
+                      <li key={site.slug}>
                         <NavigationMenu.Link
-                          href={site.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
+                          asChild
                           className="flex min-h-10 items-center justify-between gap-2 rounded-lg px-2 py-2 text-sm font-medium leading-snug text-[var(--foreground)] transition-colors hover:bg-[var(--background-glass)] focus-visible:bg-[var(--background-glass)] focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
                         >
-                          <SiteLabel site={site} isRTL={isRTL} />
+                          <Link href={projectPath(site.slug, isRTL)} prefetch={false}><SiteLabel site={site} isRTL={isRTL} /></Link>
                         </NavigationMenu.Link>
                       </li>
                     ))}
@@ -122,16 +92,15 @@ export function MobileSiteLinksMenu({ isRTL, onNavigate }: { isRTL: boolean; onN
             </h2>
             <ul className="grid gap-1 sm:grid-cols-2">
               {group.sites.map((site) => (
-                <li key={site.href}>
-                  <a
-                    href={site.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                <li key={site.slug}>
+                  <Link
+                    href={projectPath(site.slug, isRTL)}
+                    prefetch={false}
                     onClick={onNavigate}
                     className="flex min-h-11 items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm text-[var(--foreground)] hover:bg-[var(--background-secondary)] focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
                   >
                     <SiteLabel site={site} isRTL={isRTL} />
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

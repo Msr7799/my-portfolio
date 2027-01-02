@@ -6,6 +6,7 @@ import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue 
 import { ArrowDown, ArrowUpRight, Code2, Layers3, ShieldCheck } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 import { useReducedMotionPreference } from "@/hooks/usePerformance";
+import { projectPath } from "@/lib/projects";
 
 const technologies = [
   { name: "React", detail: "INTERFACE", image: "react.svg", start: [-1.18, -0.65], spread: [-1.55, -1.05], end: [-0.5, -0.2], rotate: -12 },
@@ -125,7 +126,7 @@ export default function HeroSection() {
                 <div className="story-eyebrow"><span className="story-chapter-number">03 / 03</span>{isRTL ? "من الفكرة إلى الواقع" : "FROM CONCEPT TO REALITY"}</div>
                 <h2 className="story-title">{isRTL ? <>أفكار تتحوّل<br /><em>إلى تجارب.</em></> : <>Ideas become<br /><em>experiences.</em></>}</h2>
                 <p className="story-description">{isRTL ? "مواقع وتطبيقات وألعاب. التفاصيل التي رأيتها تتجمّع هنا في مشاريع حقيقية، مصمّمة لتُستخدم." : "Websites, apps, and games. All those moving parts, brought together in real products. Designed to be used."}</p>
-                <div className="story-actions"><a href="#projects" className="story-button">{t("featuredProjects")}<ArrowUpRight size={18} /></a><a href="https://scanner-plusx.vercel.app" target="_blank" rel="noopener noreferrer" className="story-text-link">{t("liveDemo")}<ArrowUpRight size={16} /></a></div>
+                <div className="story-actions"><a href="#projects" className="story-button">{t("featuredProjects")}<ArrowUpRight size={18} /></a><a href={projectPath("scanner-plus-x-website", isRTL)} className="story-text-link">{isRTL ? "تفاصيل المشروع" : "Project details"}<ArrowUpRight size={16} /></a></div>
               </motion.div>
             </div>
 
