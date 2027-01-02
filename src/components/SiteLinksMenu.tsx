@@ -2,6 +2,7 @@
 
 import { NavigationMenu } from "@animate-ui/react/primitives/radix-ui";
 import { ChevronDown, ExternalLink } from "lucide-react";
+import { MAHJONG_TIDE_WEBSITE } from "@/lib/project-links";
 
 type Site = {
   name: string;
@@ -20,6 +21,7 @@ const siteGroups: SiteGroup[] = [
     title: "Featured websites",
     titleAr: "مواقع مميزة",
     sites: [
+      { name: "Mahjong Tide", nameAr: "موقع لعبة ماهجونغ تايد", href: MAHJONG_TIDE_WEBSITE },
       { name: "Quran Website", nameAr: "موقع القرآن الكريم", href: "https://msr-quran-app.vercel.app" },
       { name: "ScannerPlusX", nameAr: "موقع ScannerPlusX", href: "https://scanner-plusx.vercel.app" },
       { name: "Brick Breaker Ball", nameAr: "موقع Brick Breaker Ball", href: "https://bricks-breaker-ball.vercel.app" },

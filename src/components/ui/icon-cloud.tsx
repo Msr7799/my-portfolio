@@ -67,7 +67,7 @@ export function IconCloud({ icons, images }: IconCloudProps) {
         // List of icons that need a white background for visibility on dark theme
         const darkIcons = [
              "nextjs", "vercel", "openai",
-            "oracle", "ios", "markdown", "flask"     
+            "oracle", "ios", "markdown", "flask", "unity"
         ];
 
         const newIconCanvases = items.map((item, index) => {

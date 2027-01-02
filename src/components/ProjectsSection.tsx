@@ -4,7 +4,9 @@ import { AnimatePresence, motion, useInView } from "framer-motion";
 import { useRef, useState, useEffect, useCallback } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
+import { Play } from "lucide-react";
 import { useApp } from "@/context/AppContext";
+import { MAHJONG_TIDE_WEBSITE } from "@/lib/project-links";
 
 interface Project {
     id: number;
@@ -14,11 +16,13 @@ interface Project {
     descriptionAr: string;
     image: string;
     fullImage?: string;
+    video?: string;
     tags: string[];
     category: string;
     liveUrl?: string;
     githubUrl?: string;
     playStoreUrl?: string;
+    playStoreComingSoon?: boolean;
     featured?: boolean;
 }
 
@@ -34,6 +38,32 @@ export default function ProjectsSection() {
     const [resolvedFullImage, setResolvedFullImage] = useState<string | null>(null);
 
     const projects: Project[] = [
+        {
+            id: 25,
+            title: "Mahjong Tide",
+            titleAr: "ماهجونغ تايد",
+            description: "An Android tile-matching puzzle game I developed in C++ with the Qt framework.",
+            descriptionAr: "لعبة ألغاز لمطابقة قطع الماهجونغ على أندرويد، طوّرتها بلغة C++ باستخدام إطار عمل Qt.",
+            image: "/assets/PROJECTS/Mahjong-Tide-video-poster.jpg",
+            video: "/assets/PROJECTS/Mahjong-Tide-LandScape.mp4",
+            tags: ["C++", "Qt Framework", "Android"],
+            category: "Mobile",
+            playStoreComingSoon: true,
+            featured: true
+        },
+        {
+            id: 26,
+            title: "Mahjong Tide | The Match Website",
+            titleAr: "موقع لعبة ماهجونغ تايد",
+            description: "The multilingual website for Mahjong Tide, with an interactive preview and a guide to playing the game.",
+            descriptionAr: "موقع متعدد اللغات للعبة ماهجونغ تايد، يضم تجربة تفاعلية ودليلًا لطريقة اللعب.",
+            image: "/assets/PROJECTS/Mahjong-Tide-website.png",
+            fullImage: "/assets/PROJECTS/mahjong-website.png",
+            tags: ["Next.js", "TypeScript", "Vercel"],
+            category: "Web Apps",
+            liveUrl: MAHJONG_TIDE_WEBSITE,
+            featured: true
+        },
         {
             id: 18,
             title: "ScannerPlusX Website",
@@ -384,6 +414,11 @@ export default function ProjectsSection() {
         fullImageLookupRef.current = project.id;
         setSelectedProject(project);
 
+        if (project.video) {
+            setResolvedFullImage(null);
+            return;
+        }
+
         if (project.fullImage) {
             setResolvedFullImage(project.fullImage);
             return;
@@ -424,15 +459,23 @@ export default function ProjectsSection() {
                 type="button"
                 onClick={() => openProjectPreview(project)}
                 className="group/image relative block h-44 sm:h-52 w-full overflow-hidden p-0 cursor-pointer focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent)]"
-                aria-label={`${isRTL ? "تكبير صورة" : "Enlarge image for"} ${isRTL ? project.titleAr : project.title}`}
+                aria-label={`${project.video ? (isRTL ? "مشاهدة فيديو" : "Watch video for") : (isRTL ? "تكبير صورة" : "Enlarge image for")} ${isRTL ? project.titleAr : project.title}`}
             >
                 <Image src={project.image} alt={project.title} fill className="object-cover transition-transform duration-500 group-hover/image:scale-105" unoptimized={project.image.endsWith('.gif')} />
                 <div className="absolute inset-0 bg-gradient-to-t from-[var(--background)] via-transparent to-transparent opacity-60" />
-                <span className="absolute bottom-3 right-3 grid h-9 w-9 place-items-center rounded-full bg-black/55 text-white opacity-0 backdrop-blur-md transition-opacity group-hover/image:opacity-100 group-focus-visible/image:opacity-100">
-                    <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-4.35-4.35m1.35-5.65a7 7 0 11-14 0 7 7 0 0114 0zm-7-3v6m-3-3h6" />
-                    </svg>
-                </span>
+                {project.video ? (
+                    <span className="absolute bottom-3 end-3" aria-hidden="true">
+                        <span className="grid h-12 w-12 place-items-center rounded-full border border-white/35 bg-black/65 text-white backdrop-blur-md transition-transform group-hover/image:scale-110 group-focus-visible/image:scale-110">
+                            <Play className="h-5 w-5 fill-current" />
+                        </span>
+                    </span>
+                ) : (
+                    <span className="absolute bottom-3 right-3 grid h-9 w-9 place-items-center rounded-full bg-black/55 text-white opacity-0 backdrop-blur-md transition-opacity group-hover/image:opacity-100 group-focus-visible/image:opacity-100">
+                        <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-4.35-4.35m1.35-5.65a7 7 0 11-14 0 7 7 0 0114 0zm-7-3v6m-3-3h6" />
+                        </svg>
+                    </span>
+                )}
             </button>
 
             {/* Content */}
@@ -440,9 +483,11 @@ export default function ProjectsSection() {
                 <h3 className={`text-lg font-bold text-[var(--foreground)] mb-2 ${isRTL ? "text-right" : "text-left"}`}>
                     {isRTL ? project.titleAr : project.title}
                 </h3>
-                {project.playStoreUrl && (
+                {(project.playStoreUrl || project.playStoreComingSoon) && (
                     <p className={`mb-2 text-xs font-semibold text-[var(--accent)] ${isRTL ? "text-right" : "text-left"}`}>
-                        {isRTL ? "متاحة الآن على Google Play" : "Now on Google Play"}
+                        {project.playStoreUrl
+                            ? (isRTL ? "متاحة الآن على Google Play" : "Now on Google Play")
+                            : (isRTL ? "قريبًا على Google Play" : "Coming soon to Google Play")}
                     </p>
                 )}
                 <p className={`text-[var(--foreground-muted)] text-xs sm:text-sm mb-4 line-clamp-2 flex-grow ${isRTL ? "text-right" : "text-left"}`}>
@@ -605,7 +650,9 @@ export default function ProjectsSection() {
                         onMouseDown={closeProjectPreview}
                         role="dialog"
                         aria-modal="true"
-                        aria-label={isRTL ? `صورة مشروع ${selectedProject.titleAr}` : `${selectedProject.title} project image`}
+                        aria-label={isRTL
+                            ? `${selectedProject.video ? "فيديو" : "صورة"} مشروع ${selectedProject.titleAr}`
+                            : `${selectedProject.title} project ${selectedProject.video ? "video" : "image"}`}
                     >
                         <motion.div
                             className="relative flex max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-[var(--background-secondary)] shadow-2xl"
@@ -619,14 +666,24 @@ export default function ProjectsSection() {
                                 type="button"
                                 onClick={closeProjectPreview}
                                 className="absolute right-3 top-3 z-20 grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-black/60 p-0 text-white backdrop-blur-md transition-colors hover:bg-[var(--primary-end)]"
-                                aria-label={isRTL ? "إغلاق الصورة" : "Close image"}
+                                aria-label={selectedProject.video ? (isRTL ? "إغلاق الفيديو" : "Close video") : (isRTL ? "إغلاق الصورة" : "Close image")}
                             >
                                 <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                                 </svg>
                             </button>
 
-                            {isFullPageImage && selectedImage ? (
+                            {selectedProject.video ? (
+                                <video
+                                    src={selectedProject.video}
+                                    poster={selectedProject.image}
+                                    controls
+                                    playsInline
+                                    preload="metadata"
+                                    aria-label={isRTL ? selectedProject.titleAr : selectedProject.title}
+                                    className="aspect-video max-h-[70dvh] w-full bg-black object-contain"
+                                />
+                            ) : isFullPageImage && selectedImage ? (
                                 <div className="relative max-h-[72vh] flex-1 overflow-y-auto overscroll-contain bg-black/35">
                                     <div className="sticky top-3 z-10 mx-auto flex w-fit items-center gap-2 rounded-full border border-white/15 bg-black/65 px-4 py-2 text-xs font-medium text-white backdrop-blur-md">
                                         <svg className="h-4 w-4 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
